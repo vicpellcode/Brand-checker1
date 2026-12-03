@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Clothing Brand Checker</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: #1e293b;
+      color: #ffffff;
+      transition: background-color 0.2s ease;
+    }
+    body.match { background-color: #16a34a; }
+    body.no-match { background-color: #dc2626; }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 24px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 12px; font-size: 1.5rem; }
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    button.listening { background: #facc15; }
+    label { font-size: 0.9rem; cursor: pointer; }
+
+    #status {
+      font-size: 1rem;
+      font-weight: 600;
+      opacity: 0.95;
+      margin-bottom: 6px;
+    }
+    #heard {
+      font-size: 2rem;
+      font-weight: 700;
+      min-height: 2.5rem;
+      word-break: break-word;
+    }
+    #matchedItem {
+      font-size: 1rem;
+      opacity: 0.9;
+      min-height: 1.4rem;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Voice Brand Checker</h1>
+    <textarea id="productList">5.11 Tactical
+Abercrombie &amp; Fitch
+Acne Studios
+Adidas
+Adriano Goldschmied
+Affliction
+AGOLDE
+Aimé Leon Dore
+Akris Punto
+Alan Paine
+ALC
+Alembika
+Alex Crane
+Alex Mill
+Alexander McQueen
+Alexander Wang
+Alice + Olivia
+All Saints
+ALO
+American Giant
+Amiri
+Anthropologie
+April Cornell
+Aran Crafts
+Arc'teryx
+Ariat
+Armani
+Athleta
+Avirex
+AYR
+Baird McNutt
+Balmain / Pierre Balmain
+Banana Republic
+BAPE
+Barbour
+Beams
+Belstaff
+Ben Davis
+Ben Silver
+Berek
+Beyond Clothing
+Big Star Jeans
+Bill's Khakis
+Birddogs
+Birdwell
+BKE Buckle
+Blue Fish
+Bob Mackie
+Bonobos
+Brioni
+Brook Taverner
+Brooks Brothers
+Brunello Cucinelli
+Bryn Walker
+Buck Mason
+Budd Shirtmakers
+Burberry
+Burton
+Cabela's
+Canada Goose
+Canali
+Carhartt
+Carolina Herrera
+Champion
+Charvet
+Christy Dawn
+Chrome Hearts
+Cinch
+Citizens of Humanity
+Columbia
+Comme des Garçons
+Coogi
+Cotopaxi
+CP Company
+CP Shades
+Crye Precision
+Custo Barcelona
+Cut Loose
+Dale of Norway
+Diane von Furstenberg
+Diesel
+Dixxon
+Doen
+Dolce &amp; Gabbana
+Double D Ranch
+Dries Van Noten
+Driftwood Jeans
+Duluth Trading
+Dunhill
+Ecko Unltd.
+Ed Hardy
+Eddie Bauer
+Eileen Fisher
+Engineered Garments
+Equipment
+Ermenegildo Zegna
+Escada
+Eskandar
+Eton
+Etro
+Everlane
+Faherty
+FARM Rio
+Fear of God
+Filson / C.C. Filson
+First Lite
+Fjällräven
+Flax
+Flint &amp; Tinder
+FlyLow
+FootJoy
+Fox Racing
+Frame
+Frank &amp; Eileen
+Free People
+FUBU
+Gallery Dept.
+Galvin Green
+Gap
+Geiger
+G/FORE
+Givenchy
+Gramicci
+Greyson
+Grundéns
+G-Star RAW
+Gudrun Sjöden
+G-Unit
+Gustin
+Gymshark
+Harley Davidson
+Harris Tweed
+Helly Hansen
+Helmut Lang
+Hervé Léger
+Hilton (bowling shirts)
+Holderness &amp; Bourne
+Howler Brothers
+Hugo Boss
+Ibex
+Iceberg
+Icebreaker
+Icelandic Design
+Incotex
+Indigofera
+Isaia Napoli
+Issey Miyake
+J. Peterman
+J. Press
+Jack Victor
+James Perse
+Jams World
+J.Crew
+JNCO
+John Smedley
+John Varvatos
+Johnny Was
+Johnson Woolen Mills
+Jordan
+Juicy Couture
+Karl Kani
+Kenzo
+Kimes Ranch
+Kinross
+Kith
+Kiton
+KJUS
+Ksubi
+KÜHL
+KUIU
+Lacoste
+Lanvin
+Lazy Oaf
+Levi's
+Lilly Pulitzer
+L.L.Bean
+Loewe
+Loro Piana
+Loudmouth
+Luciano Barbera
+Lululemon
+Magnolia Pearl
+Maison Margiela
+Mammut
+Margaret Howell
+Marimekko
+Marine Layer
+Marithé + François Girbaud
+Marmot
+Max Mara
+Mecca
+Misook
+Miss Me Jeans
+Missoni
+Mister Freedom
+Miu Miu
+Mizzen + Main
+Montbell
+Moschino
+Mother Jeans
+Mott &amp; Bow
+Mountain Hardwear
+Mugsy
+Murray's Toggery Shop
+Mycra Pac
+Needles
+Neil Barrett
+Nike
+NOBULL
+Norrona
+Oakley
+Obermeyer
+Ocean Pacific (OP)
+Orlebar Brown
+Orvis
+Outback Trading Company
+Outdoor Research
+Patagonia
+Paul &amp; Shark
+Paul Stuart
+Pendleton
+Peruvian Connection
+Peter Millar
+Pleats Please
+Polo Ralph Lauren
+Poncho
+Prana
+Pringle of Scotland
+Proper Cloth
+PRPS
+Psycho Bunny
+Puma
+Purple Brand
+R13
+Rag &amp; Bone
+Railcar Fine Goods
+Ralph Lauren Purple Label
+Redvanly
+REI
+Relwen
+Reyn Spooner
+Rhoback
+Rhone
+Rhude
+Rick Owens
+Rivet Utility
+Roark
+Robert Graham
+Rocawear
+Rock Revival
+Rockmount Ranch Wear
+Rogue Territory
+Rokker
+Roots of Fight
+Roper
+RRL
+RSVLTS
+Saint James
+Salvatore Ferragamo
+Sandy Starkman
+Schaefer Outfitter
+Schott
+ScottEvest
+Sezane
+Sid Mashburn
+Simms
+Sitka Gear
+Smartwool
+Snow Peak
+Southpole
+Spier &amp; Mackay
+Spyder
+St. John
+Stefano Ricci
+Stio
+Stone Glacier
+Stone Island
+Stüssy
+Suitsupply
+Sundance
+Supreme
+Tapout
+Taylor Stitch
+Ted Baker
+The North Face
+The Row
+The Territory Ahead
+Theory
+Todd Snyder
+Tommy Bahama
+Tory Burch
+Tracksmith
+Tripp
+True Religion
+Tuckernuck
+Turnbull &amp; Asser
+Ulla Johnson
+Vanson Leathers
+Veronica Beard
+Versace
+Vilebrequin
+Vince
+Vineyard Vines
+Visvim
+Vivienne Westwood
+Viyella
+Vuori
+Wah Maker
+Wallace &amp; Barnes
+Willis &amp; Geiger
+Woolrich
+Wrangler
+Wtaps
+Wu Wear
+XCVI
+Yohji Yamamoto
+Yves Saint Laurent (YSL)
+Zimmermann
+Vintage Hawaiian Shirts
+Vintage Graphic &amp; Music T-Shirts
+Vintage Shirts &amp; Sweaters
+Vintage Sports / NCAA</textarea>
+
+    <div class="controls">
+      <button id="toggleBtn">Start Listening</button>
+      <label><input type="checkbox" id="partialMatch" checked /> Allow partial match</label>
+      <label><input type="checkbox" id="soundToggle" checked /> Sound</label>
+    </div>
+
+    <div id="status">Ready. Click "Start Listening" and speak a brand name.</div>
+    <div id="heard">—</div>
+    <div id="matchedItem"></div>
+  </div>
+
+  <script>
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const toggleBtn = document.getElementById('toggleBtn');
+    const productListEl = document.getElementById('productList');
+    const partialMatchEl = document.getElementById('partialMatch');
+    const soundToggleEl = document.getElementById('soundToggle');
+    const statusEl = document.getElementById('status');
+    const heardEl = document.getElementById('heard');
+    const matchedItemEl = document.getElementById('matchedItem');
+
+    if (!SpeechRecognition) {
+      statusEl.textContent = "Speech recognition isn't supported in this browser. Please use Chrome or Edge.";
+      toggleBtn.disabled = true;
+    }
+
+    const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+    let isListening = false;
+
+    if (recognition) {
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.lang = 'en-US';
+
+      recognition.onstart = () => {
+        isListening = true;
+        toggleBtn.textContent = 'Stop Listening';
+        toggleBtn.classList.add('listening');
+        statusEl.textContent = 'Listening... speak a brand name.';
+      };
+
+      recognition.onend = () => {
+        if (isListening) {
+          recognition.start();
+        } else {
+          toggleBtn.textContent = 'Start Listening';
+          toggleBtn.classList.remove('listening');
+          statusEl.textContent = 'Stopped.';
+        }
+      };
+
+      recognition.onerror = (event) => {
+        if (event.error === 'not-allowed') {
+          isListening = false;
+          statusEl.textContent = 'Microphone access was denied. Please allow it in your browser settings.';
+        }
+      };
+
+      recognition.onresult = (event) => {
+        const lastResult = event.results[event.results.length - 1];
+        const spokenText = lastResult[0].transcript.trim();
+        checkProduct(spokenText);
+      };
+    }
+
+    function normalize(text) {
+      return text
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '') // strip accents (e.g., Stüssy -> stussy, KÜHL -> kuhl)
+        .toLowerCase()
+        .replace(/[&+]/g, ' and ')       // match "and" for & or +
+        .replace(/['’]/g, '')            // strip apostrophes (Levi's -> levis)
+        .replace(/[^a-z0-9\s]/g, ' ')    // punctuation/dots/hyphens to spaces
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function compact(text) {
+      return text.replace(/\s+/g, '');
+    }
+
+    // Splits entries with "/" or "(alias)" into individual matchable phrases
+    function getVariants(line) {
+      const variants = new Set([line]);
+      line.split('/').forEach(part => variants.add(part.trim()));
+
+      const parenMatch = line.match(/^(.*?)\((.*?)\)$/);
+      if (parenMatch) {
+        variants.add(parenMatch[1].trim());
+        variants.add(parenMatch[2].trim());
+      }
+      return Array.from(variants).map(normalize).filter(Boolean);
+    }
+
+    function playTone(isMatch) {
+      if (!soundToggleEl.checked) return;
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = isMatch ? 'sine' : 'sawtooth';
+      osc.frequency.value = isMatch ? 880 : 220;
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.25);
+    }
+
+    function checkProduct(spoken) {
+      const normSpoken = normalize(spoken);
+      const compactSpoken = compact(normSpoken);
+      const usePartial = partialMatchEl.checked;
+
+      const lines = productListEl.value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      let matchedLine = null;
+
+      if (normSpoken.length >= 2) {
+        for (const line of lines) {
+          const variants = getVariants(line);
+          const hit = variants.some(v => {
+            const compactV = compact(v);
+            if (normSpoken === v || compactSpoken === compactV) return true;
+            if (usePartial) {
+              return (
+                normSpoken.includes(v) ||
+                v.includes(normSpoken) ||
+                compactSpoken.includes(compactV) ||
+                compactV.includes(compactSpoken)
+              );
+            }
+            return false;
+          });
+
+          if (hit) {
+            matchedLine = line;
+            break;
+          }
+        }
+      }
+
+      const isMatch = Boolean(matchedLine);
+      document.body.classList.remove('match', 'no-match');
+      void document.body.offsetWidth;
+      document.body.classList.add(isMatch ? 'match' : 'no-match');
+
+      heardEl.textContent = `"${spoken}"`;
+      statusEl.textContent = isMatch ? 'IN LIST' : 'NOT IN LIST';
+      matchedItemEl.textContent = isMatch ? `Matched: ${matchedLine}` : '';
+      playTone(isMatch);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      if (!recognition) return;
+      if (isListening) {
+        isListening = false;
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    });
+  </script>
+</body>
+</html>
